@@ -32,7 +32,7 @@ function Todos({  view = 'todos'}) {
     <EmptyList />
    ) : (
     tasks.map((task) => (
-      <Card key={task.id} task={task} onDelete={handleDelete}/>
+      <Card key={task.id} task={task} onDelete={handleDelete} onToggle={toggleCompleted}/>
     ))
    )}
   </div>
