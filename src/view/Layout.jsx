@@ -1,12 +1,12 @@
 import { Outlet } from "react-router";
-import { Link } from "react-router";
+import BottomNavBar from "./BottomNavBar";
 
 function Layout() {
   return (
-    <div className="mx-auto max-w-100 w-full my-10 shadow-md p-4">
+    <div className="min-h-screen mx-auto bg-slate-50 text-slate-900 md:p-8">
       <Outlet />
-      <Link to="/">Home</Link>{" "}
-      <Link to="/completed">Completed </Link>
+      <BottomNavBar />
+
     </div>
   );
 }
