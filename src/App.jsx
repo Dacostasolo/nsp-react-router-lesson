@@ -1,20 +1,40 @@
-import { BrowserRouter, Routes, Route } from "react-router";
-import Layout from "./view/Layout";
-import Todos from "./view/Todos.jsx";
-import CompletedTodos from "./view/CompletedTodo.jsx";
+import { BrowserRouter, Route, Routes } from "react-router";
+import { ProductsListing } from "./view/ProductsListing";
+import { ProductListingLayout } from "./components/ProductListingLayout";
+import { Contacts } from "./view/Contacts";
+import { Layout } from "./components/Layout";
+import { ProductDetails } from "./view/ProductDetail";
 
 function App() {
-  return <div>
-    <BrowserRouter>
+  return (
+    <div>
+      <BrowserRouter>
         <Routes>
           <Route path="/" Component={Layout}>
-            <Route index Component={Todos}/>
-            <Route path='completed' Component={CompletedTodos}/>
-            
+            <Route Component={ProductListingLayout}>
+              <Route index Component={ProductsListing} />
+              <Route path=":id" Component={ProductDetails} />
+            </Route>
+            <Route path="/contacts" Component={Contacts} />
           </Route>
         </Routes>
-    </BrowserRouter>
-  </div>;
+      </BrowserRouter>
+    </div>
+  );
 }
 
 export default App;
+
+/*
+
+/
+/home
+  -index
+  -/home/city
+/about
+/about/:id ----c
+
+/about/owiewoe
+/about/777
+
+*/
